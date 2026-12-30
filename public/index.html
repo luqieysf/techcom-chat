@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechCom</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/fonts/bricolage-grotesque/index.css">
+  <link rel="stylesheet" href="/fonts/onest/index.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <main id="welcome" hidden>
+    <section class="pitch">
+      <p class="logo"><img src="/icon.svg" alt="">TechCom</p>
+      <h1>The chat that stays up when a server goes down.</h1>
+      <div id="pitchArt" aria-hidden="true"></div>
+      <p>Channels, direct chats, polls and pictures, shared live between servers.</p>
+    </section>
+    <form id="authForm">
+      <h2 id="authHeading"></h2>
+      <label id="authNameRow">Your name <input name="name" autocomplete="name" maxlength="40"></label>
+      <label>Username <input name="username" autocomplete="username" required maxlength="20" autocapitalize="none" spellcheck="false"></label>
+      <label>Password <input name="password" type="password" required minlength="8" maxlength="200"></label>
+      <p class="error" id="authError" role="alert"></p>
+      <button class="primary" id="authButton"></button>
+      <button type="button" class="link" id="authSwitch"></button>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <aside id="sidebar" aria-label="Channels and people">
+      <header>
+        <p class="logo"><img src="/icon.svg" alt="">TechCom</p>
+        <button type="button" class="icon" id="themeButton" aria-label="Switch between light and dark"></button>
+      </header>
+      <button type="button" id="searchButton"><span>Search or jump to</span><kbd>Ctrl K</kbd></button>
+      <nav id="lists"></nav>
+      <div id="network" role="status"></div>
+      <button type="button" id="profileButton"></button>
+    </aside>
+
+    <main id="chat">
+      <header id="chatHeader">
+        <button type="button" class="icon" id="backButton" aria-label="Show channels"></button>
+        <div><h1 id="chatName"></h1><p id="chatTopic"></p></div>
+        <button type="button" class="icon" id="detailsButton" aria-label="Show details" aria-expanded="false"></button>
+      </header>
+      <div id="messages" role="log" aria-label="Messages" tabindex="0"></div>
+      <button type="button" id="jumpButton" hidden>New messages</button>
+      <p id="typing" aria-live="polite"></p>
+      <form id="composer">
+        <div id="composerNote" hidden></div>
+        <div id="mentions" hidden></div>
+        <div class="write">
+          <button type="button" class="icon" id="imageButton" aria-label="Add a picture"></button>
+          <button type="button" class="icon" id="pollButton" aria-label="Make a poll"></button>
+          <textarea id="messageText" rows="1" maxlength="4000" aria-label="Message"></textarea>
+          <button type="button" class="icon" id="emojiButton" aria-label="Add an emoji"></button>
+          <button class="icon primary" id="sendButton" aria-label="Send"></button>
+        </div>
+        <input type="file" id="imageFile" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+      </form>
+    </main>
+
+    <aside id="details" aria-label="Details" hidden></aside>
+  </div>
+
+  <div id="emojiPicker" popover></div>
+  <div id="toasts" role="status" popover="manual"></div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "techcom-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time team chat that keeps working when one of its servers goes down",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test --test-concurrency=1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
+    "@fontsource-variable/onest": "^6.0.2",
+    "express": "^5.3.0",
+    "redis": "^6.4.0",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}

@@ -1,0 +1,42 @@
+name: Tests
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:8-alpine
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 26, cache: npm }
+      - run: npm ci
+      - name: Test in memory
+        run: npm test
+      - name: Test with a real Redis
+        run: npm test
+        env: { REDIS_URL: "redis://localhost:6379" }
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach --wait --wait-timeout 120
+      - name: Both servers answer through one address
+        run: |
+          for i in $(seq 6); do curl -fsS localhost:8080/health; echo; done | sort | uniq -c | tee seen
+          grep -q server-1 seen && grep -q server-2 seen
+      - name: The chat stays up when a server is killed
+        run: |
+          docker compose kill server-1
+          for i in $(seq 6); do curl -fsS --max-time 5 localhost:8080/health; echo; done
+      - if: failure()
+        run: docker compose logs
